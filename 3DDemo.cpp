@@ -19,6 +19,8 @@ ThreeDDemo::ThreeDDemo()
 	//model.SetVisibility("Collision", false);
 	skyImage = VFS::GetTexture("skybox.png");
 
+	//wow.SetPitch(0.5f);
+
 	if (model.Lights.empty())
 	{
 		commonUniforms.Lights[0].color = glm::vec4(1.0, 1.0, 1.0, 0.5);

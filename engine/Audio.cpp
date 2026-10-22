@@ -51,7 +51,7 @@ void Audio::Update(float dt)
 		}
 	}
 
-	playing.erase(std::remove_if(playing.begin(), playing.end(), [](AudioSoundBase* i)
+	playing.erase(std::remove_if(playing.begin(), playing.end(), [](const AudioSoundBase* i)
 	{
 		return !(i->IsPlaying());
 	}), playing.end());
@@ -146,6 +146,8 @@ Sound::Sound(const std::string& filename, SoundType type)
 		return;
 	}
 
+	length = (float)sound.getLength();
+
 	{
 		auto tags = getTags(data.get());
 		if (!tags["LOOP_START"].empty())
@@ -238,7 +240,7 @@ Stream::Stream(const std::string& filename, SoundType type)
 
 Sound::~Sound()
 {
-	Stop();
+	Sound::Stop();
 }
 
 Stream::~Stream()
@@ -279,9 +281,10 @@ void Sound::Play(bool force, bool* whoCares, bool in3D)
 				UpdateVolume();
 				handle = sys.play(sound, volume, panPot);
 			}
+			sys.setRelativePlaySpeed(handle, pitch);
 		}
 		playing.push_back(this);
-		length = (float)sound.getLength();
+		timeLeft = length;
 	}
 	else if (status == Status::Paused)
 	{
@@ -359,8 +362,8 @@ void Sound::update(float dt)
 	//SoLoud's demos just count active voices, but that's no good here.
 	if (status == Status::Playing)
 	{
-		length -= dt;
-		if (length <= 0.0f)
+		timeLeft -= dt * pitch;
+		if (timeLeft <= 0.0f)
 		{
 			Stop();
 		}
@@ -422,6 +425,7 @@ void AudioSoundBase::UpdateVolume()
 void AudioSoundBase::SetPitch(float ratio)
 {
 	assert(ratio > 0.0f);
+	pitch = ratio;
 	sys.setRelativePlaySpeed(handle, ratio);
 }
 

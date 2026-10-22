@@ -39,6 +39,7 @@ protected:
 	int currentTag{ 0 };
 	float panPot{ 0.0f };
 	float volume{ 1.0f };
+	float pitch{ 1.0f };
 	bool* mutex{ nullptr };
 
 public:
@@ -65,7 +66,7 @@ public:
 	//Mostly for internal use but you never know. Updates both the Volume
 	//member and the wrapped SoLoud sound's volume.
 	void UpdateVolume();
-	//Changes the pitch of the sound. Works best if it's not already playing.
+	//Changes the pitch of the sound.
 	void SetPitch(float ratio);
 	//Sets the sound's position in 3D space.
 	void SetPosition(const glm::vec3& pos);
@@ -115,6 +116,7 @@ class Sound : public AudioSoundBase
 	void update(float dt) override;
 
 	float length;
+	float timeLeft{ 0 };
 
 public:
 	//Loads a sound file for later use.
@@ -134,7 +136,7 @@ public:
 	void Play(bool force = false, bool* whoCares = nullptr, bool in3D = true) override;
 #endif
 	//Stops playing the sound. Calling `Play` afterwards will restart playback.
-	void Stop();
+	void Stop() override;
 	//Sets if the sound should repeat automatically.
 	void SetLoop(bool loop) override;
 
