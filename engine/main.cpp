@@ -608,8 +608,17 @@ int main(int argc, char** argv)
 			continue;
 		}
 
-		Audio::Update();
+		auto newTime = glfwGetTime();
+		if (resetDelta)
+		{
+			resetDelta = false;
+			oldTime = newTime;
+		}
+		DeltaTime = newTime - oldTime;
+		float dt = (float)DeltaTime;
+		oldTime = newTime;
 
+		Audio::Update(dt);
 		Game::LoopStart();
 
 #ifdef DEBUG
@@ -620,15 +629,6 @@ int main(int argc, char** argv)
 
 		Inputs.UpdateGamepad();
 
-		auto newTime = glfwGetTime();
-		if (resetDelta)
-		{
-			resetDelta = false;
-			oldTime = newTime;
-		}
-		DeltaTime = newTime - oldTime;
-		float dt = (float)DeltaTime;
-		oldTime = newTime;
 		commonUniforms.TotalTime += dt;
 		commonUniforms.DeltaTime = dt;
 

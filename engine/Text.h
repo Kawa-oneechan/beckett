@@ -31,7 +31,7 @@ namespace Text
 		std::string condition;
 		std::string ifTrue, ifElse;
 
-		std::string get();
+		std::string get() const;
 	};
 
 	Language GetLangCode(const std::string& lang);

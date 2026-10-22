@@ -16,7 +16,7 @@ We welcome any contributions that let this and [Project Special K](https://githu
 
 ## Acknowledgements
 Script support would not be possible without [Siapran](https://siapran.tumblr.com).
-Also massive props to [Vaartis of the Ratular Bells](https://vaartis.tumblr.com) for their help.
+Also *massive* props to [Vaartis of the Ratular Bells](https://vaartis.tumblr.com) for their help.
 The logo was created by [twocatsinatrenchcoat](https://twocatsinatrenchcoat.tumblr.com/).
 
 The Beckett Engine uses several third-party libraries:
@@ -34,5 +34,3 @@ The Beckett Engine uses several third-party libraries:
 * [UFBX](https://ufbx.github.io/)
 
 This project **absolutely rejects** AI contributions.
-
-

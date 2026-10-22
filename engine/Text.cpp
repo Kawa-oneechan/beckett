@@ -71,7 +71,7 @@ std::string Text::GetLangCode(Language lang)
 #endif
 }
 
-std::string Text::Entry::get()
+std::string Text::Entry::get() const
 {
 	if (condition.size())
 	{

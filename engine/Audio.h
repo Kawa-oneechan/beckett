@@ -39,6 +39,7 @@ protected:
 	int currentTag{ 0 };
 	float panPot{ 0.0f };
 	float volume{ 1.0f };
+	bool* mutex{ nullptr };
 
 public:
 #ifdef BECKETT_3DAUDIO
@@ -47,17 +48,20 @@ public:
 	//Volume control for this sound.
 	float Volume{ 1.0f };
 
-	virtual void update() {};
+	virtual void update(float dt) {};
+	//TODO: remove the in3D argument when rewriting to use busses or
+	//whatever we're gonna call them -- the sound type will specify if
+	//it's in 3D or not.
 #ifndef BECKETT_3DAUDIO
-	virtual void Play(bool force = false) {};
+	virtual void Play(bool force = false, bool* whoCares = nullptr) {};
 #else
-	virtual void Play(bool force = false, bool in3D = true) {};
+	virtual void Play(bool force = false, bool* whoCares = nullptr, bool in3D = true) {};
 #endif
 	bool IsPlaying() const { return status == Status::Playing; }
 	//Pauses the sound. Calling `Play` afterwards will resume playback.
 	void Pause();
 	//Stops playing the sound. Calling `Play` afterwards will restart playback.
-	void Stop();
+	virtual void Stop();
 	//Mostly for internal use but you never know. Updates both the Volume
 	//member and the wrapped SoLoud sound's volume.
 	void UpdateVolume();
@@ -99,7 +103,7 @@ public:
 	//Initializes SoLoud.
 	static void Initialize();
 	//Updates SoLoud, then goes through any pending volume changes.
-	static void Update();
+	static void Update(float dt);
 
 	//Sets the listener's position in 3D space.
 	static void Audio::SetListenerPosition(const glm::vec3& pos);
@@ -108,7 +112,9 @@ public:
 class Sound : public AudioSoundBase
 {
 	SoLoud::Wav sound;
-	void update() override;
+	void update(float dt) override;
+
+	float length;
 
 public:
 	//Loads a sound file for later use.
@@ -118,13 +124,17 @@ public:
 	explicit Sound(const std::string& filename, SoundType type = SoundType::Sound);
 	~Sound();
 
+#ifndef BECKETT_3DAUDIO
 	//Plays the sound. If it's already playing, it won't restart or anything
 	//*unless* `force` is true.
-#ifndef BECKETT_3DAUDIO
-	void Play(bool force = false) override;
+	void Play(bool force = false, bool* whoCares = nullptr) override;
 #else
-	void Play(bool force = false, bool in3D = true) override;
+	//Plays the sound. If it's already playing, it won't restart or anything
+	//*unless* `force` is true.
+	void Play(bool force = false, bool* whoCares = nullptr, bool in3D = true) override;
 #endif
+	//Stops playing the sound. Calling `Play` afterwards will restart playback.
+	void Stop();
 	//Sets if the sound should repeat automatically.
 	void SetLoop(bool loop) override;
 
@@ -133,7 +143,7 @@ public:
 class Stream : public AudioSoundBase
 {
 	SoLoud::WavStream stream;
-	void update() override;
+	void update(float dt) override;
 
 public:
 	std::string Name, Artist;
@@ -145,12 +155,14 @@ public:
 	explicit Stream(const std::string& filename, SoundType type = SoundType::Music);
 	~Stream();
 
+#ifndef BECKETT_3DAUDIO
 	//Plays the sound. If it's already playing, it won't restart or anything
 	//*unless* `force` is true.
-#ifndef BECKETT_3DAUDIO
-	void Play(bool force = false) override;
+	void Play(bool force = false, bool* whoCares = nullptr) override;
 #else
-	void Play(bool force = false, bool in3D = true) override;
+	//Plays the sound. If it's already playing, it won't restart or anything
+	//*unless* `force` is true.
+	void Play(bool force = false, bool* whoCares = nullptr, bool in3D = true) override;
 #endif
 	//Sets if the sound should repeat automatically.
 	void SetLoop(bool loop) override;

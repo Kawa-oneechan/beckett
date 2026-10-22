@@ -10,6 +10,7 @@ extern void RecalcProjections();
 static bool hdr = false;
 
 TextureP skyImage;
+bool mutex = false;
 
 ThreeDDemo::ThreeDDemo()
 {
@@ -59,6 +60,7 @@ ThreeDDemo::ThreeDDemo()
 	{
 		hdr = btn.Checked;
 		//btn.Text = hdr ? "Turn off HDR" : "Turn on HDR";
+		wow.Play(false, &mutex);
 	};
 	hdrButton->Color = glm::vec4(1.0f);
 	hdrButton->AbsolutePosition = hdrButton->Position;
@@ -126,7 +128,8 @@ void ThreeDDemo::Draw(float dt)
 
 	//MeshBucket::DrawAllWithDepth(dt, [&, dt] { model.Draw(glm::vec3(0)); });
 
-	model.Draw(glm::vec3(0));
+	//temporary visualization of wow
+	model.Draw(glm::vec3(0), mutex ? 90.0f : 0.0f);
 	////teapot.Draw(glm::vec3(0));
 	MeshBucket::Flush();
 

@@ -31,7 +31,7 @@ void Audio::Initialize()
 #endif
 }
 
-void Audio::Update()
+void Audio::Update(float dt)
 {
 	static auto oldMusicVolume = MusicVolume;
 	auto changed = false;
@@ -44,12 +44,17 @@ void Audio::Update()
 
 	for (auto x : playing)
 	{
-		x->update();
+		x->update(dt);
 		if (changed)
 		{
 			x->UpdateVolume();
 		}
 	}
+
+	playing.erase(std::remove_if(playing.begin(), playing.end(), [](AudioSoundBase* i)
+	{
+		return !(i->IsPlaying());
+	}), playing.end());
 
 #ifdef BECKETT_3DAUDIO
 	sys.update3dAudio();
@@ -250,9 +255,9 @@ void Audio::SetListenerPosition(const glm::vec3& pos)
 }
 
 #ifndef BECKETT_3DAUDIO
-void Sound::Play(bool force)
+void Sound::Play(bool force, bool* whoCares)
 #else
-void Sound::Play(bool force, bool in3D)
+void Sound::Play(bool force, bool* whoCares, bool in3D)
 #endif
 {
 	if (force && status != Status::Stopped)
@@ -276,18 +281,22 @@ void Sound::Play(bool force, bool in3D)
 			}
 		}
 		playing.push_back(this);
+		length = (float)sound.getLength();
 	}
 	else if (status == Status::Paused)
 	{
 		sys.setPause(handle, false);
 	}
 	status = Status::Playing;
+	mutex = whoCares;
+	if (mutex)
+		*mutex = true;
 }
 
 #ifndef BECKETT_3DAUDIO
-void Stream::Play(bool force)
+void Stream::Play(bool force, bool* whoCares)
 #else
-void Stream::Play(bool force, bool in3D)
+void Stream::Play(bool force, bool* whoCares, bool in3D)
 #endif
 {
 	if (force && status != Status::Stopped)
@@ -317,6 +326,7 @@ void Stream::Play(bool force, bool in3D)
 		sys.setPause(handle, false);
 	}
 	status = Status::Playing;
+	mutex = whoCares;
 }
 
 void AudioSoundBase::Pause()
@@ -334,13 +344,30 @@ void AudioSoundBase::Stop()
 			sys.stop(handle);
 	}
 	status = Status::Stopped;
-	playing.erase(std::remove(playing.begin(), playing.end(), this), playing.end());
 }
 
-void Sound::update()
-{}
+void Sound::Stop()
+{
+	if (mutex)
+		*mutex = false;
+	AudioSoundBase::Stop();
+}
 
-void Stream::update()
+void Sound::update(float dt)
+{
+	//Shame there's no easier way to do this.
+	//SoLoud's demos just count active voices, but that's no good here.
+	if (status == Status::Playing)
+	{
+		length -= dt;
+		if (length <= 0.0f)
+		{
+			Stop();
+		}
+	}
+}
+
+void Stream::update(float dt)
 {
 	if (tags.empty())
 		return;

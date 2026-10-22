@@ -66,7 +66,7 @@ void Game::RegisterConsole(Console* console)
 	RV("panels", CVar::Type::Bool, &debugPanelLayoutPolygons, "Shows outlines for clickable panel layout panels");
 	RV("fresnel", CVar::Type::Bool, &commonUniforms.Fresnel, "Enables fresnel effect on 3D models");
 	RV("fresnelpower", CVar::Type::Float, &commonUniforms.FresnelPower, CVar::Flags::Normal, 0, 6, nullptr, "Strength of fresnel effect");
-	RV("debugmode", CVar::Type::Int, &commonUniforms.DebugMode, CVar::Flags::Persistent, 0, 4, nullptr, "Debug render views:\n0 - regular, 1 - normals, 2 - albedo, 3 - light, 4 - fresnel");
+	RV("debugmode", CVar::Type::Int, &commonUniforms.DebugMode, CVar::Flags::Normal, 0, 4, nullptr, "Debug render views:\n0 - regular, 1 - normals, 2 - albedo, 3 - light, 4 - fresnel");
 
 #undef RV
 
@@ -182,7 +182,6 @@ void Game::Start()
 	currentScene->AddChild(std::make_shared<ThreeDDemo>());
 	root.AddChild(currentScene);
 
-	MainCamera->FirstPerson(true);
 	root.AddChild(std::make_shared<FirstPersonController>());
 
 	auto menuPanel = std::make_shared<FlowPanelV>(glm::vec2(8));
