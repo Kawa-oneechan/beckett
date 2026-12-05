@@ -89,6 +89,8 @@ void Game::LoadSettings(jsonObject& settings)
 	//testString = settings["example"].as_string();
 }
 
+//cppcheck-suppress constParameterReference
+//false positive because the example does nothing
 void Game::SaveSettings(jsonObject& settings)
 {
 	//settings["example"] = testString;
@@ -131,6 +133,9 @@ void Game::Initialize()
 #ifdef TESTLOADER
 	ThreadedLoader(loaderTest, "cinematics/loader/loader.json");
 #endif
+
+	Text::Add(VFS::ReadJSON("examples/text.json"));
+	conprint(0, "Text::Get test: {}", Text::Get("dlg:bpt:test"));
 }
 
 #ifdef BECKETT_EXTRASAVEDIRS

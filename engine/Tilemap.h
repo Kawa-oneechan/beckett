@@ -80,7 +80,7 @@ public:
 	//void Draw(float) override;
 	bool Tick(float) override;
 
-	//std::shared_ptr<Tickable2D> operator[](size_t i) const; // cppcheck-suppress duplInheritedMember
+	//std::shared_ptr<Tickable2D> operator[](size_t i) const; //cppcheck-suppress duplInheritedMember
 	std::shared_ptr<Tickable> GetLayer(size_t i);
 	void Tilemap::SetTile(int row, int col, int tile);
 	void Tilemap::SetTile(int row, int col, std::initializer_list<int> tiles);

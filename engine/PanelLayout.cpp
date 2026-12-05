@@ -293,7 +293,7 @@ bool PanelLayout::Tick(float dt)
 		//	continue;
 
 		auto parentPos = glm::vec2(0);
-		auto parent = panel->Parent; // cppcheck-suppress constVariablePointer
+		auto parent = panel->Parent; //cppcheck-suppress constVariablePointer
 		while (parent != nullptr)
 		{
 			parentPos += parent->Position;

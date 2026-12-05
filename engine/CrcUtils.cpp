@@ -56,7 +56,7 @@ hash GetCRC(const std::string& text)
 	}) ^ 0xFFFFFFFFL;
 }
 
-hash GetCRC(unsigned char *buffer, int len) // cppcheck-suppress constParameterPointer
+hash GetCRC(unsigned char *buffer, int len) //cppcheck-suppress constParameterPointer
 {
 	unsigned int crc = 0xFFFFFFFFL;
 
@@ -91,4 +91,15 @@ extern "C"
 
 		return crc ^ 0xFFFFFFFFL;
 	}
+}
+
+//From https://stackoverflow.com/questions/34595
+hash GetFNVHash1A(unsigned char *buffer, int len) //cppcheck-suppress constParameterPointer
+{
+	unsigned int ret = 0x811C9DC5;
+
+	for (auto i = 0; i < len; i++)
+		ret = (ret ^ buffer[i]) * 0x01000193;
+
+	return ret;
 }
