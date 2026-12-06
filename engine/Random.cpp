@@ -3,9 +3,23 @@
 
 namespace Random
 {
-	//static std::random_device device;
-	//static std::mt19937 engine(device());
-	static std::mt19937 engine((unsigned int)std::clock());
+#ifndef BECKETT_RANDOMIZER
+#define BECKETT_RANDOMIZER 1
+#endif
+#if BECKETT_RANDOMIZER == 2
+	//Better but bigger
+	using rndEngine = std::mt19937;
+#elif BECKETT_RANDOMIZER == 1
+	//Still good but smaller
+	using rndEngine = std::ranlux24_base;
+#else
+	//Crap but smallest
+	using rndEngine = std::minstd_rand0;
+#endif
+
+	static rndEngine engine((unsigned int)std::clock());
+
+	auto size = sizeof(engine);
 
 	void Seed(unsigned int newSeed)
 	{
