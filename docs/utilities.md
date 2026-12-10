@@ -8,6 +8,17 @@ TODO: Describe them here.
 #### `Screenshot()`
 Takes a screenshot, saving as a timestamped PNG.
 
+#### `float MoveTowards(float current, float target, float max)`
+Moves a value towards a target.
+#### `glm::vec2 MoveTowards(vec2 current, vec2 target, float max)`
+Moves a point towards a target. Also available for `vec3`.
+#### `float Angle(float current, float target)`
+Returns the smallest difference between two angles.
+#### `float Angle(vec2 from, vec2 to)`
+Returns the smallest angle between two points. Also available for `vec3`.
+#### `float MoveTowardsAngle(float current, float target, float max)`
+Like `MoveTowards` but handles full circle wrapping.
+
 ## ShapeUtils
 
 ### Functions
@@ -100,5 +111,9 @@ Returns the CRC32 hash for the given text.
 
 #### `GetCRC(char* buffer, size_t len)`
 Returns the CRC32 hash for the given data.
+
+#### `GetFNVHash1A(char *buffer, size_t len)`
+Returns the FNV-1a hash for the given data.
+
 
 

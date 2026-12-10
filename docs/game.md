@@ -22,6 +22,7 @@ While `engine/Game.h` specifies an interface for the engine, `Game.h` one level 
 | `BECKETT_PULLEDPORK` | Enables vertex pulling for 2D sprites. |
 | `BECKETT_JSONCONSTANTS` | Enables named constants in certain JSON contexts (anything parsed by `GetJSONVal` basically). This requires a `constants.json` to list them. |
 | `BECKETT_SCRIPTEDTEXT` | Enables the use of conditionals in the text database and user-defined BJTS tags in displayed text. |
+| `BECKET_RANDOMIZER` | Which randomizer to use. 0 for a simple bog-standard LCG, 1 for RANLUX, or 2 for a Mersenne Twister. Each is better but heavier than the last. |
 
 ### `CommonUniforms`
 The `CommonUniforms` struct *must* match `shaders/common.fs`. It must at least have the following fields:
@@ -46,4 +47,5 @@ extern CommonUniforms commonUniforms;
 //BJTS functions that actually change the string content.
 extern const std::map<std::string, BJTSFunc> bjtsPhase1;
 ```
+
 

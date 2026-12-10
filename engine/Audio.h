@@ -107,7 +107,7 @@ public:
 	static void Update(float dt);
 
 	//Sets the listener's position in 3D space.
-	static void Audio::SetListenerPosition(const glm::vec3& pos);
+	static void SetListenerPosition(const glm::vec3& pos);
 };
 
 class Sound : public AudioSoundBase
@@ -119,9 +119,7 @@ class Sound : public AudioSoundBase
 	float timeLeft{ 0 };
 
 public:
-	//Loads a sound file for later use.
-	//Depending on the path, its type is set to be music, ambient noise, speeeh,
-	//or a general sound. No matter the type, if it's an Ogg Vorbis file it's
+	//Loads a sound file for later use. If it's an Ogg Vorbis file it's
 	//allowed to loop using the `LOOP_START` tag, specified in samples.
 	explicit Sound(const std::string& filename, SoundType type = SoundType::Sound);
 	~Sound();
@@ -150,9 +148,7 @@ class Stream : public AudioSoundBase
 public:
 	std::string Name, Artist;
 
-	//Loads a sound file for later use.
-	//Depending on the path, its type is set to be music, ambient noise, speeeh,
-	//or a general sound. No matter the type, if it's an Ogg Vorbis file it's
+	//Loads a sound file for later use. If it's an Ogg Vorbis file it's
 	//allowed to loop using the `LOOP_START` tag, specified in samples.
 	explicit Stream(const std::string& filename, SoundType type = SoundType::Music);
 	~Stream();
