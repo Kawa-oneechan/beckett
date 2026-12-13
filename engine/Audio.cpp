@@ -159,6 +159,7 @@ Sound::Sound(const std::string& filename, SoundType type)
 		}
 	}
 
+	//TODO: dry up
 	{
 		auto maybeTagFile = VFS::ChangeExtension(filename, "txt");
 		auto maybeTags = VFS::ReadString(maybeTagFile);
