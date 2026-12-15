@@ -66,13 +66,13 @@ cantina.SetPitch(0.75f);
 //Play at 75% speed
 ```
 
-#### `SetPosition(vec3 pos`
+#### `SetPosition(vec3 pos)`
 **UNTESTED**
 
 #### `SetPan(float pos)`
 Sets the sound's position in 2D stereo space where `-1.0` is fully to the left and `1.0` is fully to the right.
 
-#### `SetLoop(true)`
+#### `SetLoop(bool loop)`
 Does nothing for an `AudioSoundBase`, but otherwise toggles looping for a sound.
 
 #### `RegisterListener(AudioEventLister* listener)`
@@ -106,7 +106,15 @@ Constructor. Loads a sound file for later use. If it's an Ogg Vorbis file it's a
 
 **`type` may be removed later in a redesign.**
 
-The only difference between a `Sound` and a `Stream` is that one wraps a SoLoud `Wav` and the other a `WavStream`. Wow.
+### Members
+
+#### Name
+The name of the song, assuming this is set in the Ogg Vorbis file.
+
+#### Artist
+The name of the artist, assuming this is set in the Ogg Vorbis file.
+
+The only differences between a `Sound` and a `Stream` is that one wraps a SoLoud `Wav` and the other a `WavStream`, and `Stream` cares about the artist and title fields. Wow.
 
 ## AudioEventListener class
 `AudioEventListener` can be combined with other classes to allow anything to react to predetermined events in a sound or stream.

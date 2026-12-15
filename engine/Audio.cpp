@@ -122,6 +122,25 @@ static std::map<std::string, std::string> getTags(char* data)
 	return ret;
 }
 
+static void getLabels(const std::string& filename, std::vector<std::tuple<float, std::string>>& tags)
+{
+	auto maybeTagFile = VFS::ChangeExtension(filename, "txt");
+	auto maybeTags = VFS::ReadString(maybeTagFile);
+	if (!maybeTags.empty())
+	{
+		//parse Audacity tag file
+		ReplaceAll(maybeTags, "\r", "");
+		auto lines = Split(maybeTags, '\n');
+		for (auto& line : lines)
+		{
+			auto parts = Split(line, '\t');
+			auto time = std::stof(parts[0]);
+			auto text = parts.size() > 2 ? parts[2] : "";
+			tags.push_back(std::make_tuple(time, text));
+		}
+	}
+}
+
 Sound::Sound(const std::string& filename, SoundType type)
 {
 	AudioSoundBase::filename = filename;
@@ -159,24 +178,10 @@ Sound::Sound(const std::string& filename, SoundType type)
 		}
 	}
 
-	//TODO: dry up
 	{
-		auto maybeTagFile = VFS::ChangeExtension(filename, "txt");
-		auto maybeTags = VFS::ReadString(maybeTagFile);
-		if (!maybeTags.empty())
-		{
-			//parse Audacity tag file
-			ReplaceAll(maybeTags, "\r", "");
-			auto lines = Split(maybeTags, '\n');
-			for (auto& line : lines)
-			{
-				auto parts = Split(line, '\t');
-				auto time = std::stof(parts[0]);
-				auto text = parts.size() > 2 ? parts[2] : "";
-				tags.push_back(std::make_tuple(time, text));
-			}
+		getLabels(filename, tags);
+		if (!tags.empty())
 			nextTag = std::get<0>(tags[0]);
-		}
 	}
 	
 	status = Status::Stopped;
@@ -215,25 +220,16 @@ Stream::Stream(const std::string& filename, SoundType type)
 			stream.setLoopPoint(loopPoint / sampleRate);
 			stream.setLooping(true);
 		}
-		Name = tags["title"];
-		Artist = tags["artist"];
+		if (!tags["title"].empty())
+			Name = tags["title"];
+		if (!tags["artist"].empty())
+			Artist = tags["artist"];
 	}
 
-	auto maybeTagFile = VFS::ChangeExtension(filename, "txt");
-	auto maybeTags = VFS::ReadString(maybeTagFile);
-	if (!maybeTags.empty())
 	{
-		//parse Audacity tag file
-		ReplaceAll(maybeTags, "\r", "");
-		auto lines = Split(maybeTags, '\n');
-		for (auto& line : lines)
-		{
-			auto parts = Split(line, '\t');
-			auto time = std::stof(parts[0]);
-			auto text = parts.size() > 2 ? parts[2] : "";
-			tags.push_back(std::make_tuple(time, text));
-		}
-		nextTag = std::get<0>(tags[0]);
+		getLabels(filename, tags);
+		if (!tags.empty())
+			nextTag = std::get<0>(tags[0]);
 	}
 
 	status = Status::Stopped;
