@@ -21,12 +21,19 @@ ThreeDDemo::ThreeDDemo()
 
 	//wow.SetPitch(0.5f);
 
+	commonUniforms.Lights[0].color = glm::vec4(1.0, 1.0, 1.0, 0.5);
 	if (model.Lights.empty())
 	{
-		commonUniforms.Lights[0].color = glm::vec4(1.0, 1.0, 1.0, 0.5);
-		commonUniforms.Lights[0].pos = glm::vec4(20, 15, 0, 0);
 		//commonUniforms.Lights[0].color = glm::vec4(0);
 		//commonUniforms.Lights[0].pos = glm::vec4(0);
+		/*
+		commonUniforms.Lights[0].color = glm::vec4(0.6, 0.4, 1.0, 0.6);
+		commonUniforms.Lights[0].pos = glm::vec4(0, 0, 0, 0);
+		commonUniforms.Lights[1].color = glm::vec4(0.4, 0.4, 0.4, 0.02);
+		commonUniforms.Lights[1].pos = glm::vec4(1, 9, -10, 0);
+		commonUniforms.Lights[2].color = glm::vec4(1.0, 0.02, 0.0, 0.02);
+		commonUniforms.Lights[2].pos = glm::vec4(-5, -1, 13, 0);
+		*/
 	}
 	else
 	{
@@ -42,20 +49,22 @@ ThreeDDemo::ThreeDDemo()
 
 	postFx = new Framebuffer(Shaders["postfx"], width, height);
 
-	if (model.Cameras.empty())
+	//if (model.Cameras.empty())
 	{
 		MainCamera->FirstPerson(false);
-		MainCamera->Target(glm::vec3(0));
+		MainCamera->Target(glm::vec3(0, 5, 0));
 		MainCamera->Angles(glm::vec3(0, 47, 0));
-		MainCamera->Distance(70);
+		MainCamera->Distance(100);
 	}
+	/*
 	else
 	{
 		//MainCamera->FirstPerson(true);
 		MainCamera->Target(model.Cameras[0].Position);
 		MainCamera->Angles(model.Cameras[0].Direction);
-		MainCamera->Distance(0);
+		MainCamera->Distance(70);
 	}
+	*/
 
 	auto hdrButton = std::make_shared<CheckBox>("Turn on HDR", glm::vec2(4));
 	hdrButton->OnChange = [&](const auto& btn)
@@ -90,10 +99,12 @@ ThreeDDemo::ThreeDDemo()
 	hdrButton->SetFocus();
 
 
+	/*
 	auto scriptedButton = std::make_shared<Button>("Scripted button", glm::vec2(128));
 	scriptedButton->AbsolutePosition = scriptedButton->Position;
 	scriptedButton->Bind("examples/test.lua");
 	AddChild(scriptedButton);
+	*/
 }
 
 /*
@@ -130,8 +141,7 @@ void ThreeDDemo::Draw(float dt)
 
 	//MeshBucket::DrawAllWithDepth(dt, [&, dt] { model.Draw(glm::vec3(0)); });
 
-	//temporary visualization of wow
-	model.Draw(glm::vec3(0), mutex ? 90.0f : 0.0f);
+	model.Draw();
 	////teapot.Draw(glm::vec3(0));
 	MeshBucket::Flush();
 
