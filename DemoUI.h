@@ -15,6 +15,8 @@ public:
 
 	glm::vec2 GetSize() override { return Size; }
 
+	bool IsVisible() const;
+	bool IsEnabled() const;
 	bool IsHovered() const;
 	bool IsClicked() const;
 	bool IsFocused() const;

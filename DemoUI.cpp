@@ -35,9 +35,42 @@ bool UIControl::Scancode(unsigned int sc)
 	return false;
 }
 
+bool UIControl::IsVisible() const
+{
+	bool visible = Visible;
+	if (visible)
+	{
+		auto p = parent;
+		while (visible && p != nullptr)
+		{
+			visible = p->Visible;
+			p = p->GetParent();
+		}
+	}
+	return visible;
+}
+
+bool UIControl::IsEnabled() const
+{
+	if (!IsVisible())
+		return false;
+	bool enabled = Enabled;
+	if (enabled)
+	{
+		auto p = parent;
+		while (enabled && p != nullptr)
+		{
+			enabled = p->Enabled;
+			p = p->GetParent();
+		}
+	}
+	return enabled;
+}
+
 bool UIControl::IsHovered() const
 {
 	return
+		IsEnabled() &&
 		Inputs.MousePosition.x > AbsolutePosition.x &&
 		Inputs.MousePosition.y > AbsolutePosition.y &&
 		Inputs.MousePosition.x < AbsolutePosition.x + Size.x &&
@@ -47,6 +80,7 @@ bool UIControl::IsHovered() const
 bool UIControl::IsClicked() const
 {
 	return
+		IsEnabled() &&
 		Inputs.LastClickLeft.x > AbsolutePosition.x &&
 		Inputs.LastClickLeft.y > AbsolutePosition.y &&
 		Inputs.LastClickLeft.x < AbsolutePosition.x + Size.x &&

@@ -110,6 +110,7 @@ public:
 
 	virtual glm::vec2 GetMinimalSize();
 	virtual glm::vec2 GetSize();
+	virtual Tickable2D* GetParent() const { return parent; }
 
 	void UpdatePosition();
 };
