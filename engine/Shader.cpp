@@ -7,9 +7,9 @@
 #include "Console.h"
 
 #ifndef BECKETT_PULLEDPORK
-#define HEADER "#version 430 core\n#define PSK\n"
+#define HEADER "#version 430 core\n#define BECKETT\n"
 #else
-#define HEADER "#version 430 core\n#define PSK\n#define PULLEDPORK\n"
+#define HEADER "#version 430 core\n#define BECKETT\n#define PULLEDPORK\n"
 #endif
 
 __declspec(noreturn)

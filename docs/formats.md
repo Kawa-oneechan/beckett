@@ -92,6 +92,8 @@ Certain places where a model is used may provide their own textures. In those ca
 
 Regarding `translucent` and `opaque`, the first one is to be set for things like glass and causes them to be drawn separately without a depth pass. Setting `opaque` indicates to the depth prepass that there is to be no translucency at all.
 
+All of these properties may also be set as *custom properties* in Blender (don't forget to enable it for export). Custom properties take precedence over material maps.
+
 #### Shaders
 
 The `shaders/shaders.json` file is used on load to precompile and store several shaders that can be identified by name. The content of this file is like this:
@@ -131,6 +133,8 @@ For shader code, both vertex and fragment files have these lines added up top:
 #version 430 core
 #define BECKETT
 ```
+
+If vertex pulling is enabled, an exttra `#define PULLEDPORK` line is also added.
 
 #### Text
 Files for the text database go in the `text` folder.
@@ -173,4 +177,5 @@ If scripting is disabled, conditionals always take the "true" path.
 
 ##### Beckett JSON Tagged Strings
 TODO
+
 

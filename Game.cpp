@@ -23,11 +23,6 @@
 #include "MapDemo.h"
 #include "TrainDemo.h"
 
-//Wouldn't need this here if the camera were a proper
-//class in its own file like in PSK.
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/gtc/matrix_inverse.hpp>
-
 constexpr int ScreenWidth = BECKETT_SCREENWIDTH;
 constexpr int ScreenHeight = BECKETT_SCREENHEIGHT;
 
